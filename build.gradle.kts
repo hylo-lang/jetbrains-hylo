@@ -10,6 +10,9 @@ plugins {
 dependencies {
     testImplementation(libs.junit)
 
+    // Bundled into the plugin distribution (zstd is not provided by the IntelliJ Platform).
+    implementation(libs.zstd.jni)
+
     // IntelliJ Platform Gradle Plugin Dependencies Extension - read more: https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin-dependencies-extension.html
     intellijPlatform {
         intellijIdea("2026.1.3")

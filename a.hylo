@@ -1,0 +1,18 @@
+extension Int {
+  fun abs() -> Int { if self < 0 { 0 - self } else { self.copy() } }
+}
+
+struct Point {
+  var x: Int
+  var y: Int
+
+  memberwise init
+
+  fun abs() -> Self {
+    .new(x: self.x.abs(), y: self.y.abs())
+  }
+
+  fun infix+(other: Self) -> Self {
+    .new(x: .new(), y: .new())
+  }
+}

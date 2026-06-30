@@ -12,10 +12,16 @@
 
     <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
          Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
-    <description><![CDATA[
-        Enter short description for your plugin here.<br>
-        <em>most HTML tags may be used</em>
-        ]]></description>
+    <description><![CDATA[Language support for the Hylo programming language.
+        <h2>Featuring:</h2>
+        <ul>
+            <li>Automatic language server downloading.</li>
+            <li>Code completion</li>
+            <li>Syntax highlighting</li>
+            <li>Renaming</li>
+            <li>Navigation</li>
+        </ul>
+    ]]></description>
 
     <!-- Product and plugin compatibility requirements.
          Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
@@ -33,6 +39,28 @@
                   extensions="hylo"/>
         <toolWindow id="MyToolWindow" factoryClass="org.hylolang.MyToolWindowFactory"
                     icon="org.hylolang.HyloIcons.TOOL_WINDOW"/>
+
+        <!-- Hylo language server integration -->
+        <platform.lsp.serverSupportProvider
+                implementation="org.hylolang.lsp.HyloLspServerSupportProvider"/>
+        <backgroundPostStartupActivity
+                implementation="org.hylolang.lsp.HyloLspStartupActivity"/>
+        <applicationConfigurable
+                parentId="tools"
+                id="org.hylolang.lsp.HyloLspConfigurable"
+                instance="org.hylolang.lsp.HyloLspConfigurable"
+                key="settings.hyloLsp.displayName"
+                bundle="messages.MyMessageBundle"/>
+        <notificationGroup id="Hylo LSP" displayType="BALLOON"/>
+        <editorNotificationProvider implementation="org.hylolang.lsp.HyloLspEditorBanner"/>
     </extensions>
+
+    <actions>
+        <action id="org.hylolang.lsp.CheckHyloLspUpdates"
+                class="org.hylolang.lsp.CheckHyloLspUpdatesAction"
+                icon="org.hylolang.HyloIcons.FILE">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
 
 </idea-plugin>
