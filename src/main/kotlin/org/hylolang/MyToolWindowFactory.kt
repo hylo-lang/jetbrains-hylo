@@ -1,6 +1,4 @@
-package org.hylo
-
--lang
+package org.hylolang
 
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.wm.ToolWindow

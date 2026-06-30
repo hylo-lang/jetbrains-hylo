@@ -8,7 +8,7 @@
     <name>Hylo</name>
 
     <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
-    <vendor url="https://www.yourcompany.com">YourCompany</vendor>
+    <vendor url="https://www.hylo-lang.org">Hylo</vendor>
 
     <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
          Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
@@ -26,8 +26,13 @@
     <!-- Extensions defined by the plugin.
          Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
     <extensions defaultExtensionNs="com.intellij">
-        <toolWindow id="MyToolWindow" factoryClass="org.hylo-lang.MyToolWindowFactory"
-                    icon="AllIcons.Toolwindows.ToolWindowPalette"/>
+        <fileType name="Hylo"
+                  language="Hylo"
+                  implementationClass="org.hylolang.HyloFileType"
+                  fieldName="INSTANCE"
+                  extensions="hylo"/>
+        <toolWindow id="MyToolWindow" factoryClass="org.hylolang.MyToolWindowFactory"
+                    icon="org.hylolang.HyloIcons.TOOL_WINDOW"/>
     </extensions>
 
 </idea-plugin>

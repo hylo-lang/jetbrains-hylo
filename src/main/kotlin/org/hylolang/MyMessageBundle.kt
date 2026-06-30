@@ -1,4 +1,4 @@
-package org.hylo-lang
+package org.hylolang
 
 import com.intellij.DynamicBundle
 import org.jetbrains.annotations.Nls
